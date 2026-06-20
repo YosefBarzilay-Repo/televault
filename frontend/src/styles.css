@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: #fff7e8;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  width: 100%;
+  font-family: "Rubik", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #33231e;
+  background:
+    radial-gradient(circle at top left, rgba(255, 127, 106, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(35, 199, 193, 0.16), transparent 28%),
+    linear-gradient(180deg, #fff7e8 0%, #fffdf7 45%, #fff4df 100%);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 9px 9px;
+  mix-blend-mode: soft-light;
+}
+
+main > :not(.film-grain) {
+  position: relative;
+  z-index: 2;
+}
+
+.field {
+  height: 58px;
+  width: 100%;
+  border-radius: 9999px;
+  border: 2px solid rgba(70, 50, 30, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 20px;
+  color: #33231e;
+  font-size: 18px;
+  outline: none;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field:focus {
+  border-color: rgba(255, 127, 106, 0.8);
+  box-shadow: 0 0 0 4px rgba(255, 127, 106, 0.12);
+  transform: translateY(-1px);
+}
+
+.primary-button,
+.secondary-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 9999px;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease, opacity 180ms ease;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.primary-button {
+  min-height: 58px;
+  border: 2px solid rgba(255, 127, 106, 0.75);
+  background: linear-gradient(180deg, #ffd84d 0%, #ffcd2f 100%);
+  padding: 0 22px;
+  color: #33231e;
+  box-shadow: 0 10px 0 rgba(255, 127, 106, 0.14);
+}
+
+.secondary-button {
+  min-height: 56px;
+  border: 2px solid rgba(35, 199, 193, 0.45);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 0 22px;
+  color: #33231e;
+}
+
+.icon-button {
+  height: 52px;
+  width: 52px;
+  border: 2px solid rgba(70, 50, 30, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #33231e;
+}
+
+.primary-button:hover:not(:disabled),
+.secondary-button:hover:not(:disabled),
+.icon-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 22px rgba(35, 199, 193, 0.12);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 235, 196, 0.95), rgba(255, 255, 255, 0.55));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@keyframes pop-bounce {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.bounce-in {
+  animation: pop-bounce 280ms ease both;
+}

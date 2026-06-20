@@ -1,0 +1,10 @@
+﻿{
+    "runtime":  "embedded-python",
+    "notes":  [
+                  "The release EXE includes the frontend, backend, and Python runtime.",
+                  "Users only need TeleVaultLauncher.exe."
+              ],
+    "launcher":  "TeleVaultLauncher.exe",
+    "name":  "TeleVault",
+    "package":  "single-file"
+}
